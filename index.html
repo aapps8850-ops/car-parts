@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- ==================== SEO 與社群分享設定 ==================== -->
+  <title>各類汽車零件買賣・拆車零件供應｜宜蘭蘇澳支援自取</title>
+  <meta name="description" content="宜蘭蘇澳各類汽車零件買賣、拆車零件供應，提供引擎變速箱、外觀保桿燈具、底盤懸吊、電裝品及料號查詢與零件代尋服務。歡迎加入官方 LINE @822eigzv 免費詢價。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f1419">
+
+  <!-- Open Graph（分享至 LINE、Facebook 時顯示的預覽卡片） -->
+  <!-- 上線後建議將下方的網址與圖片路徑改為您的完整 GitHub Pages 網址，社群預覽縮圖才會正常顯示 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="各類汽車零件買賣・拆車零件供應｜宜蘭蘇澳">
+  <meta property="og:description" content="如需要購買各類汽車零件，請先加入官方 LINE（@822eigzv）免費詢價，提供料號查詢及零件代尋，宜蘭蘇澳支援自取！">
+  <!-- 範例：https://您的帳號.github.io/儲存庫名稱/ -->
+  <meta property="og:url" content="">
+  <!-- 範例：https://您的帳號.github.io/儲存庫名稱/bg.webp （建議使用 JPG 或 WebP 完整網址） -->
+  <meta property="og:image" content="bg.webp">
+
+  <!-- 首屏背景圖優先載入，提升行動網路開啟速度 -->
+  <link rel="preload" as="image" href="bg.webp" type="image/webp" fetchpriority="high">
+
+  <style>
+    /* ==================== 色彩與基礎變數 ==================== */
+    :root {
+      --bg-dark: #0f1419;
+      --bg-card: #18212b;
+      --bg-card-hover: #1e2a36;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-amber: #f59e0b;
+      --accent-amber-bg: rgba(245, 158, 11, 0.14);
+      --line-green: #06C755;
+      --line-green-hover: #05b34c;
+      --line-green-active: #049c42;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-cta: 0 10px 28px rgba(6, 199, 85, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ==================== 首屏主視覺區 ==================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 36px 20px 56px;
+      overflow: hidden;
+    }
+
+    /* 背景實景圖與漸層遮罩 */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 15, 20, 0.62) 0%,
+        rgba(11, 15, 20, 0.74) 55%,
+        rgba(15, 20, 25, 0.96) 92%,
+        #0f1419 100%
+      );
+    }
+
+    /* 首屏核心內容卡片 */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      text-align: center;
+      background: rgba(15, 20, 25, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-amber-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 6vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    /* LINE 主行動按鈕 */
+    .btn-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background-color: var(--line-green);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 16px 20px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-cta);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-line:hover {
+      background-color: var(--line-green-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-line:active {
+      background-color: var(--line-green-active);
+      transform: translateY(0);
+    }
+
+    .btn-line-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-line-sub {
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0.95;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    /* 備用複製 ID 與內建瀏覽器提示 */
+    .backup-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      max-width: 300px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-copy.copied {
+      background: rgba(6, 199, 85, 0.2);
+      border-color: var(--line-green);
+      color: #86efac;
+    }
+
+    .browser-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* 向下捲動提示 */
+    .scroll-hint {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      animation: bounce 2.2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+      40% { transform: translate(-50%, 5px); }
+      60% { transform: translate(-50%, 2px); }
+    }
+
+    /* ==================== 主內容區塊 ==================== */
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 22px;
+      background-color: var(--accent-amber);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* 重點特色橫幅：料號查詢與零件代尋 */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.06));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .highlight-icon {
+      color: var(--accent-amber);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+
+    .highlight-box p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* 五大服務項目清單 */
+    .service-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .service-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-item:hover {
+      background-color: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .service-check {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(6, 199, 85, 0.14);
+      color: var(--line-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .service-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* 營業時間與地點資訊卡片 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .info-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      margin-bottom: 12px;
+    }
+
+    .info-main {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .info-sub-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .info-sub-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .info-sub-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-amber);
+    }
+
+    /* QR Code 與跨裝置加入區塊 */
+    .qr-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      text-align: center;
+    }
+
+    .qr-wrapper {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 14px;
+      border-radius: 14px;
+      margin: 16px auto 14px;
+      min-width: 198px;
+      min-height: 198px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-wrapper img,
+    .qr-wrapper canvas {
+      display: block;
+      max-width: 170px;
+      height: auto;
+    }
+
+    .qr-id {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--line-green);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .qr-note {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 440px;
+      margin: 0 auto 18px;
+    }
+
+    .qr-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .btn-line-compact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background-color: var(--line-green);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 12px;
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-line-compact:hover {
+      background-color: var(--line-green-hover);
+    }
+
+    /* 頁尾 */
+    .footer {
+      text-align: center;
+      padding: 24px 20px 36px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* 複製成功提示 Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      background: rgba(15, 23, 42, 0.95);
+      color: #86efac;
+      border: 1px solid var(--line-green);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ==================== 平板與電腦版響應式微調 ==================== */
+    @media (min-width: 640px) {
+      .hero-content {
+        padding: 38px 36px;
+      }
+
+      .service-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* 讓第 5 個項目在雙欄模式下橫跨整列更整齊 */
+      .service-item:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 首屏：主視覺與核心行動呼籲 ==================== -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <!-- 優先讀取壓縮後的 WebP 圖檔，若尚未轉檔則自動退回讀取 bg.jpg -->
+      <picture>
+        <source srcset="bg.webp" type="image/webp">
+        <img src="bg.jpg" alt="宜蘭蘇澳汽車零件場區實景" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="location-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>宜蘭蘇澳・支援自取</span>
+      </div>
+
+      <h1 class="hero-title">各類汽車零件買賣<br>拆車零件供應</h1>
+
+      <p class="hero-desc">
+        如需要購買各類汽車零件，請先加入我們的官方 LINE，我們將於上班時間為您服務！
+      </p>
+
+      <!-- 核心 LINE 詢價大按鈕 -->
+      <a class="btn-line" href="https://line.me/R/ti/p/@822eigzv" target="_blank" rel="noopener noreferrer">
+        <span class="btn-line-main">
+          <!-- LINE 圖示 -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+          </svg>
+          <span>加入 LINE 免費詢價</span>
+        </span>
+        <span class="btn-line-sub">傳送車款、年份或零件照片，快速協助查詢</span>
+      </a>
+
+      <!-- 內建瀏覽器備用操作區 -->
+      <div class="backup-actions">
+        <button type="button" class="btn-copy js-copy-id" data-copy="@822eigzv">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>點此複製官方 ID：@822eigzv</span>
+        </button>
+        <p class="browser-hint">
+          若使用 Facebook 或內建瀏覽器無法直接跳轉，請點擊上方複製 ID 至 LINE 搜尋加入。
+        </p>
+      </div>
+    </div>
+
+    <a href="#services" class="scroll-hint" aria-label="向下瀏覽服務項目">
+      <span>向下瀏覽服務項目與營業時間</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </a>
+  </header>
+
+  <!-- ==================== 延伸資訊區（自然捲動） ==================== -->
+  <main class="container">
+
+    <!-- 區塊一：服務與供應項目 -->
+    <section id="services" class="section" aria-labelledby="services-heading">
+      <h2 id="services-heading" class="section-title">服務與供應項目</h2>
+
+      <div class="highlight-box">
+        <svg class="highlight-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <div>
+          <strong>提供料號查詢及零件代尋</strong>
+          <p>不確定正確零件名稱也沒關係，歡迎直接提供零件料號或拍照傳送至官方 LINE，快速協助比對查詢。</p>
+        </div>
+      </div>
+
+      <ul class="service-list">
+        <li class="service-item">
+          <span class="service-check" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="service-text">引擎、變速箱及相關零件</span>
+        </li>
+        <li class="service-item">
+          <span class="service-check" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="service-text">車身外觀件、保桿、燈具</span>
+        </li>
+        <li class="service-item">
+          <span class="service-check" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="service-text">底盤、懸吊及機械零件</span>
+        </li>
+        <li class="service-item">
+          <span class="service-check" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="service-text">電裝品、控制模組及電子零件</span>
+        </li>
+        <li class="service-item">
+          <span class="service-check" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="service-text">各車系拆車零件及代尋服務</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 區塊二：營業時間與地點資訊 -->
+    <section class="section" aria-labelledby="info-heading">
+      <h2 id="info-heading" class="section-title">服務時間與地區</h2>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>服務時間</span>
+          </div>
+          <p class="info-main">週一至週五 08:00 ～ 17:00</p>
+          <ul class="info-sub-list">
+            <li>非營業時間仍可透過 LINE 留言</li>
+            <li>將於上班時間依序回覆</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>所在地區</span>
+          </div>
+          <p class="info-main">宜蘭蘇澳（可以自取）</p>
+          <ul class="info-sub-list">
+            <li>歡迎先透過官方 LINE 確認現貨狀況</li>
+            <li>確認零件與時間後即可安排現場自取</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊三：跨裝置 LINE QR Code 掃碼區 -->
+    <section class="section" aria-labelledby="qr-heading">
+      <h2 id="qr-heading" class="section-title">官方 LINE 聯絡方式</h2>
+
+      <div class="qr-card">
+        <p class="qr-id">LINE ID：@822eigzv</p>
+        <p class="qr-note">
+          手機瀏覽請直接點擊下方綠色按鈕加入；使用電腦瀏覽或其他裝置時，可直接以手機掃描下方 QR Code 加入好友。
+        </p>
+
+        <!-- 自動產生的官方 LINE QR Code -->
+        <div id="qrcode" class="qr-wrapper" aria-label="官方 LINE @822eigzv QR Code"></div>
+
+        <div class="qr-actions">
+          <a class="btn-line-compact" href="https://line.me/R/ti/p/@822eigzv" target="_blank" rel="noopener noreferrer">
+            <span>立即開啟 LINE 加入好友</span>
+          </a>
+          <button type="button" class="btn-copy js-copy-id" data-copy="@822eigzv" style="max-width: 100%;">
+            <span>複製 LINE ID：@822eigzv</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>各類汽車零件買賣・拆車零件供應｜宜蘭蘇澳支援自取</p>
+  </footer>
+
+  <!-- 複製成功提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite">已複製官方 LINE ID：@822eigzv</div>
+
+  <!-- 輕量級 QR Code 產生腳本（前端即時繪製，無隱私疑慮） -->
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    (function () {
+      var LINE_URL = "https://line.me/R/ti/p/@822eigzv";
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+
+      // 顯示提示訊息
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
+
+      // 相容各手機瀏覽器與 FB/LINE 內建瀏覽器的複製函式
+      function copyText(text, btn) {
+        function onSuccess() {
+          showToast("已複製官方 LINE ID：" + text);
+          if (btn) {
+            var span = btn.querySelector("span");
+            var originalText = span ? span.textContent : "";
+            btn.classList.add("copied");
+            if (span) span.textContent = "已複製 " + text + "！";
+            setTimeout(function () {
+              btn.classList.remove("copied");
+              if (span) span.textContent = originalText;
+            }, 2200);
+          }
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+            fallbackCopy(text, onSuccess);
+          });
+        } else {
+          fallbackCopy(text, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        var textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        try {
+          document.execCommand("copy");
+          callback();
+        } catch (err) {
+          showToast("請手動輸入官方 LINE ID：" + text);
+        }
+        document.body.removeChild(textarea);
+      }
+
+      // 綁定所有複製按鈕
+      var copyButtons = document.querySelectorAll(".js-copy-id");
+      for (var i = 0; i < copyButtons.length; i++) {
+        copyButtons[i].addEventListener("click", function () {
+          var targetId = this.getAttribute("data-copy") || "@822eigzv";
+          copyText(targetId, this);
+        });
+      }
+
+      // 產生 QR Code（若外部腳本載入失敗，自動切換為備用圖片）
+      window.addEventListener("load", function () {
+        var qrContainer = document.getElementById("qrcode");
+        if (!qrContainer) return;
+
+        if (typeof QRCode !== "undefined") {
+          new QRCode(qrContainer, {
+            text: LINE_URL,
+            width: 170,
+            height: 170,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } else {
+          var fallbackImg = document.createElement("img");
+          fallbackImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=170x170&margin=6&data=" + encodeURIComponent(LINE_URL);
+          fallbackImg.alt = "官方 LINE @822eigzv QR Code";
+          fallbackImg.width = 170;
+          fallbackImg.height = 170;
+          qrContainer.appendChild(fallbackImg);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
